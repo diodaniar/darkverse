@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,
+initial-scale=1.0,
+maximum-scale=1.0,
+user-scalable=no">
+
+<title>Dark Verse V4.3</title>
+
+<style>
+:root{
+  --p:#9b5cff;
+  --ps:#d7c6ff;
+}
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;                 /* MODE APK */
+}
+
+body{
+  margin:0;
+  padding:16px;
+  font-family:Arial,sans-serif;
+  color:#fff;
+  overscroll-behavior:none;         /* MODE APK */
+  background:
+    radial-gradient(700px 350px at 15% 10%, rgba(155,92,255,.35), transparent),
+    radial-gradient(600px 300px at 85% 85%, rgba(120,60,255,.25), transparent),
+    linear-gradient(180deg,#05020c,#0b0618,#05020c);
+}
+
+/* HEADER */
+.header{text-align:center;margin-bottom:18px}
+.header h1{
+  margin:0;font-size:36px;letter-spacing:2px;
+  background:linear-gradient(90deg,#f5eeff,#9b5cff,#f5eeff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 22px rgba(155,92,255,.95));
+}
+.header p{margin-top:6px;font-size:14px;color:var(--ps);opacity:.9}
+
+/* VIDEO 16:9 — NO BLUR */
+.video-wrap{
+  width:100%;
+  aspect-ratio:16/9;
+  border-radius:24px;
+  overflow:hidden;
+  margin-bottom:22px;
+  background:#000;
+  box-shadow:
+    0 0 45px rgba(155,92,255,.45),
+    inset 0 0 60px rgba(0,0,0,.6);
+}
+.video-wrap video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:none;                      /* FIX: TIDAK BLUR */
+}
+
+/* GLASS CARD */
+.card{
+  padding:18px;
+  border-radius:24px;
+  background:rgba(22,14,42,.45);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(180,120,255,.3);
+  box-shadow:
+    0 0 45px rgba(150,80,255,.45),
+    inset 0 0 35px rgba(0,0,0,.55);
+}
+.card h3{margin:0 0 12px;color:#f4eeff}
+
+/* INPUT */
+input,select,textarea{
+  width:100%;
+  padding:15px;
+  margin-top:12px;
+  border-radius:18px;
+  border:1px solid rgba(190,140,255,.25);
+  background:rgba(10,5,20,.85);
+  color:#fff;
+  outline:none;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--p);
+  box-shadow:0 0 20px rgba(155,92,255,.55);
+}
+::placeholder{color:#b19be3}
+textarea{resize:none;height:90px}
+
+/* LOG */
+.log{
+  margin-top:14px;
+  padding:14px;
+  border-radius:18px;
+  background:rgba(6,3,14,.92);
+  font-size:13px;
+  color:#e6dcff;
+  min-height:74px;
+  border:1px solid rgba(140,90,255,.28);
+}
+
+/* BUTTON */
+button{
+  margin-top:20px;
+  width:100%;
+  padding:17px;
+  border:none;
+  border-radius:20px;
+  background:linear-gradient(90deg,#6f2cff,#b77bff,#6f2cff);
+  background-size:220% 100%;
+  color:#fff;
+  font-size:16px;
+  font-weight:bold;
+  letter-spacing:1px;
+  box-shadow:0 0 35px rgba(170,110,255,.75);
+  animation:slide 3.5s linear infinite;
+}
+@keyframes slide{to{background-position:220%}}
+button:active{transform:scale(.97)}
+</style>
+</head>
+
+<body>
+
+<!-- CLICK SOUND -->
+<audio id="clickSound" preload="auto">
+  <source src="click.mp3" type="audio/mpeg">
+</audio>
+
+<div class="header">
+  <h1>DARK VERSE V4</h1>
+  <p></p>
+</div>
+
+<div class="video-wrap">
+  <video autoplay muted loop playsinline>
+    <source src="anime.mp4" type="video/mp4">
+  </video>
+</div>
+
+<div class="card">
+  <h3>⚡Menu Bug</h3>
+
+  <input id="nomor" type="text" placeholder="Nomor WhatsApp (628xxx)">
+  <select id="fitur">
+    <option>FORCE CLOSE</option>
+    <option>BUG ANDROID</option>
+    <option>BUG IOS</option>
+    <option>BLANK PERMA</option>
+    <option>DELAY INFISIBLE</option>
+  </select>
+
+  
+
+  <div class="log" id="log">SYSTEM: Ready</div>
+  <button onclick="run()">KIRIM BUG</button>
+</div>
+
+<script>
+function clickFx(){
+  const a=document.getElementById('clickSound');
+  a.currentTime=0;
+  a.play();
+}
+
+function run(){
+  clickFx();
+  const n=nomor.value,f=fitur.value,l=log;
+  if(!n){
+    l.innerHTML='[ERROR] Nomor belum diisi.';
+    return;
+  }
+  l.innerHTML=
+    ' Target : '+n+'<br>'+
+    'Feature : '+f+'<br>'+
+    'Processing...<br>'+
+    'SUCCESS completed✅';
+}
+</script>
+
+</body>
+</html>
